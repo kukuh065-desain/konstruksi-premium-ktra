@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K TRA ENGINEERING — Architecture & Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@200;300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "serif"],
+              sans: ['"Inter"', "sans-serif"],
+            },
+            colors: {
+              "luxury-black": "#0a0a0a",
+              "luxury-white": "#fcfcfc",
+              "luxury-grey": "#e5e5e5",
+              "luxury-charcoal": "#1a1a1a",
+              "luxury-tan": "#8c735a",
+              "luxury-gold": "#c9a96e",
+            },
+            letterSpacing: { "ultra-tight": "-0.05em" },
+            animation: {
+              "fade-in": "fadeIn 1s ease-out forwards",
+              "fade-in-delay-1": "fadeIn 1s ease-out 0.2s forwards",
+              "fade-in-delay-2": "fadeIn 1s ease-out 0.4s forwards",
+              "fade-in-delay-3": "fadeIn 1s ease-out 0.6s forwards",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .img-zoom {
+        transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .group:hover .img-zoom {
+        transform: scale(1.05);
+      }
+      ::selection {
+        background: #0a0a0a;
+        color: #ffffff;
+      }
+      .page-section {
+        display: none;
+      }
+      .page-section.active {
+        display: block;
+      }
+      .upload-zone {
+        border: 2px dashed #8c735a;
+        transition: all 0.3s ease;
+      }
+      .upload-zone:hover,
+      .upload-zone.dragover {
+        border-color: #c9a96e;
+        background: rgba(140, 115, 90, 0.05);
+      }
+      .toast {
+        animation:
+          slideIn 0.4s ease-out,
+          fadeOut 0.4s ease-in 2.6s forwards;
+      }
+      @keyframes slideIn {
+        from {
+          transform: translateY(-20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-luxury-white text-luxury-black antialiased">
+    <!-- Toast Container -->
+    <div
+      id="toastContainer"
+      class="fixed top-24 right-6 z-[100] flex flex-col gap-2"
+    ></div>
+
+    <!-- NAVBAR -->
+    <nav
+      class="fixed top-0 left-0 w-full h-20 z-50 flex items-center justify-between px-6 lg:px-12 bg-luxury-white/90 backdrop-blur-md border-b border-black/5"
+    >
+      <a href="#" onclick="showPage('home')" class="flex items-center gap-3">
+        <iconify-icon
+          icon="mdi:office-building-cog"
+          width="28"
+          class="text-luxury-tan"
+        ></iconify-icon>
+        <span
+          class="font-serif text-2xl md:text-3xl tracking-ultra-tight uppercase"
+          >K Tra Engineering</span
+        >
+      </a>
+      <div class="hidden md:flex items-center gap-10">
+        <a
+          href="#"
+          onclick="showPage('home')"
+          class="nav-link text-xs font-medium uppercase tracking-widest text-black/50 hover:text-black transition-colors"
+          data-page="home"
+          >Beranda</a
+        >
+        <a
+          href="#"
+          onclick="showPage('portfolio')"
+          class="nav-link text-xs font-medium uppercase tracking-widest text-black/50 hover:text-black transition-colors"
+          data-page="portfolio"
+          >Portfolio</a
+        >
+        <a
+          href="#"
+          onclick="showPage('contact')"
+          class="nav-link text-xs font-medium uppercase tracking-widest text-black/50 hover:text-black transition-colors"
+          data-page="contact"
+          >Kontak</a
+        >
+      </div>
+      <div class="flex items-center gap-4">
+        <a
+          href="#"
+          onclick="showPage('contact')"
+          class="hidden md:inline-block text-xs uppercase tracking-widest bg-luxury-black text-white px-8 py-3 hover:bg-luxury-tan transition-colors"
+          >Konsultasi</a
+        >
+        <button
+          id="mobileMenuBtn"
+          class="md:hidden"
+          onclick="toggleMobileMenu()"
+        >
+          <iconify-icon icon="mdi:menu" width="28"></iconify-icon>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobileMenu"
+      class="fixed inset-0 z-[60] bg-luxury-white hidden flex-col items-center justify-center gap-8"
+    >
+      <button class="absolute top-6 right-6" onclick="toggleMobileMenu()">
+        <iconify-icon icon="mdi:close" width="32"></iconify-icon>
+      </button>
+      <a
+        href="#"
+        onclick="
+          showPage('home');
+          toggleMobileMenu();
+        "
+        class="font-serif text-4xl tracking-tight"
+        >Beranda</a
+      >
+      <a
+        href="#"
+        onclick="
+          showPage('portfolio');
+          toggleMobileMenu();
+        "
+        class="font-serif text-4xl tracking-tight"
+        >Portfolio</a
+      >
+      <a
+        href="#"
+        onclick="
+          showPage('contact');
+          toggleMobileMenu();
+        "
+        class="font-serif text-4xl tracking-tight"
+        >Kontak</a
+      >
+    </div>
+
+    <!-- ========== PAGE 1: HOME ========== -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero -->
+      <div
+        class="relative h-screen flex items-center justify-center overflow-hidden"
+      >
+        <div class="absolute inset-0">
+          <img
+            src="https://picsum.photos/seed/archlux-hero/1920/1080.jpg"
+            alt="Hero"
+            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-[2s]"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"
+          ></div>
+        </div>
+        <div class="relative z-10 text-center px-6 max-w-5xl">
+          <p
+            class="text-[32px] uppercase tracking-[0.3em] text-white/60 mb-6 opacity-0 animate-fade-in"
+          >
+            Architecture & Construction
+          </p>
+          <h1
+            class="font-serif text-5xl md:text-8xl lg:text-[128px] leading-none tracking-ultra-tight text-white opacity-0 animate-[fadeIn_1s_ease-out_0.2s_forwards]"
+          >
+            DESAIN BANGUN<br />Arsitektur/Sipil
+          </h1>
+          <p
+            class="mt-8 text-sm md:text-lg font-light text-white/70 max-w-xl mx-auto opacity-0 animate-[fadeIn_1s_ease-out_0.4s_forwards]"
+          >
+            Menghadirkan keindahan arsitektur dan kekokohan konstruksi dalam
+            setiap proyek kami
+          </p>
+          <div
+            class="mt-10 flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-[fadeIn_1s_ease-out_0.6s_forwards]"
+          >
+            <a
+              href="#"
+              onclick="showPage('portfolio')"
+              class="text-xs uppercase tracking-widest bg-white text-black px-10 py-4 hover:bg-luxury-tan hover:text-white transition-colors"
+              >Lihat Portfolio</a
+            >
+            <a
+              href="#"
+              onclick="showPage('contact')"
+              class="text-xs uppercase tracking-widest border border-white/30 text-white px-10 py-4 hover:bg-white/10 transition-colors"
+              >Hubungi Kami</a
+            >
+          </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+          <iconify-icon
+            icon="mdi:chevron-down"
+            width="28"
+            class="text-white/50"
+          ></iconify-icon>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="bg-luxury-black text-white py-16 px-6">
+        <div
+          class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
+        >
+          <div>
+            <p
+              class="font-serif text-4xl md:text-5xl tracking-tight text-luxury-gold"
+            >
+              25+
+            </p>
+            <p
+              class="text-[10px] uppercase tracking-[0.2em] text-white/50 mt-2"
+            >
+              Proyek Selesai
+            </p>
+          </div>
+          <div>
+            <p
+              class="font-serif text-4xl md:text-5xl tracking-tight text-luxury-gold"
+            >
+              5
+            </p>
+            <p
+              class="text-[10px] uppercase tracking-[0.2em] text-white/50 mt-2"
+            >
+              Tahun Pengalaman
+            </p>
+          </div>
+          <div>
+            <p
+              class="font-serif text-4xl md:text-5xl tracking-tight text-luxury-gold"
+            >
+              10+
+            </p>
+            <p
+              class="text-[10px] uppercase tracking-[0.2em] text-white/50 mt-2"
+            >
+              Tenaga Ahli Engineering
+            </p>
+          </div>
+          <div>
+            <p
+              class="font-serif text-4xl md:text-5xl tracking-tight text-luxury-gold"
+            >
+              98%
+            </p>
+            <p
+              class="text-[10px] uppercase tracking-[0.2em] text-white/50 mt-2"
+            >
+              Kepuasan Klien
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
+        >
+          <div class="lg:col-span-5 relative">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img
+                src="https://picsum.photos/seed/archlux-about/800/1060.jpg"
+                alt="About"
+                class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              />
+            </div>
+            <div
+              class="absolute -bottom-8 -right-8 w-48 h-48 border border-luxury-tan/30 hidden lg:block"
+            ></div>
+          </div>
+          <div class="lg:col-span-7">
+            <p
+              class="text-[10px] uppercase tracking-[0.3em] text-black/40 mb-4"
+            >
+              Tentang Kami
+            </p>
+            <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-8">
+              Arsitektur Premium,<br />Konstruksi Terpercaya
+            </h2>
+            <p class="text-lg font-light leading-relaxed text-black/60 mb-6">
+              K Tra Engineering adalah perusahaan desain bangunan dan konstruksi
+              mewah yang telah membangun reputasi selama 5 tahun. Kami
+              menggabungkan visi artistik dengan keahlian teknis untuk
+              menciptakan karya arsitektur yang menakjubkan.
+            </p>
+            <p class="text-sm font-light leading-relaxed text-black/50 mb-10">
+              Setiap proyek kami dimulai dengan pemahaman mendalam terhadap
+              keinginan klien, dilanjutkan dengan proses desain yang detail dan
+              eksekusi konstruksi yang presisi. Dari Rumah mewah hingga gedung
+              komersial, kami menjamin kualitas tanpa kompromi.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-8">
+              <div>
+                <p class="font-serif text-3xl text-luxury-tan">01</p>
+                <p class="text-xs uppercase tracking-widest mt-2">Desain</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl text-luxury-tan">02</p>
+                <p class="text-xs uppercase tracking-widest mt-2">
+                  Perencanaan
+                </p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl text-luxury-tan">03</p>
+                <p class="text-xs uppercase tracking-widest mt-2">Konstruksi</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl text-luxury-tan">04</p>
+                <p class="text-xs uppercase tracking-widest mt-2">
+                  Penyelesaian
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="bg-stone-50 py-24 lg:py-32 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <p
+              class="text-[10px] uppercase tracking-[0.3em] text-black/40 mb-4"
+            >
+              Layanan Kami
+            </p>
+            <h2 class="font-serif text-4xl md:text-5xl tracking-tight">
+              Keahlian Premium
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div
+              class="group bg-white p-12 hover:bg-luxury-black transition-colors duration-500"
+            >
+              <iconify-icon
+                icon="mdi:ruler-square-compass"
+                width="40"
+                class="text-luxury-tan group-hover:text-luxury-gold transition-colors"
+              ></iconify-icon>
+              <h3
+                class="font-serif text-2xl tracking-tight mt-8 mb-4 group-hover:text-white transition-colors"
+              >
+                Desain Arsitektur
+              </h3>
+              <p
+                class="text-sm font-light text-black/50 group-hover:text-white/60 transition-colors leading-relaxed"
+              >
+                Konsep desain inovatif yang menggabungkan estetika modern dengan
+                fungsionalitas sempurna untuk hunian dan komersial.
+              </p>
+            </div>
+            <div
+              class="group bg-white p-12 hover:bg-luxury-black transition-colors duration-500"
+            >
+              <iconify-icon
+                icon="mdi:hard-hat"
+                width="40"
+                class="text-luxury-tan group-hover:text-luxury-gold transition-colors"
+              ></iconify-icon>
+              <h3
+                class="font-serif text-2xl tracking-tight mt-8 mb-4 group-hover:text-white transition-colors"
+              >
+                Konstruksi Premium
+              </h3>
+              <p
+                class="text-sm font-light text-black/50 group-hover:text-white/60 transition-colors leading-relaxed"
+              >
+                Eksekusi pembangunan dengan material berkualitas tinggi dan
+                pengawasan ketat oleh tim profesional berpengalaman.
+              </p>
+            </div>
+            <div
+              class="group bg-white p-12 hover:bg-luxury-black transition-colors duration-500"
+            >
+              <iconify-icon
+                icon="mdi:floor-plan"
+                width="40"
+                class="text-luxury-tan group-hover:text-luxury-gold transition-colors"
+              ></iconify-icon>
+              <h3
+                class="font-serif text-2xl tracking-tight mt-8 mb-4 group-hover:text-white transition-colors"
+              >
+                Interior Design
+              </h3>
+              <p
+                class="text-sm font-light text-black/50 group-hover:text-white/60 transition-colors leading-relaxed"
+              >
+                Penataan ruang interior yang elegan dan mewah, mencerminkan
+                kepribadian dan gaya hidup eksklusif setiap klien.
+              </p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+            <div
+              class="group bg-white p-12 hover:bg-luxury-black transition-colors duration-500"
+            >
+              <iconify-icon
+                icon="mdi:home-city"
+                width="40"
+                class="text-luxury-tan group-hover:text-luxury-gold transition-colors"
+              ></iconify-icon>
+              <h3
+                class="font-serif text-2xl tracking-tight mt-8 mb-4 group-hover:text-white transition-colors"
+              >
+                Renovasi
+              </h3>
+              <p
+                class="text-sm font-light text-black/50 group-hover:text-white/60 transition-colors leading-relaxed"
+              >
+                Transformasi bangunan existing menjadi karya arsitektur baru
+                yang memukau tanpa mengorbankan struktur asli.
+              </p>
+            </div>
+            <div
+              class="group bg-white p-12 hover:bg-luxury-black transition-colors duration-500"
+            >
+              <iconify-icon
+                icon="mdi:landscape"
+                width="40"
+                class="text-luxury-tan group-hover:text-luxury-gold transition-colors"
+              ></iconify-icon>
+              <h3
+                class="font-serif text-2xl tracking-tight mt-8 mb-4 group-hover:text-white transition-colors"
+              >
+                Landscape Design
+              </h3>
+              <p
+                class="text-sm font-light text-black/50 group-hover:text-white/60 transition-colors leading-relaxed"
+              >
+                Desain taman dan lansekap outdoor yang harmonis dengan
+                arsitektur bangunan dan lingkungan sekitar.
+              </p>
+            </div>
+            <div
+              class="group bg-white p-12 hover:bg-luxury-black transition-colors duration-500"
+            >
+              <iconify-icon
+                icon="mdi:clipboard-check-outline"
+                width="40"
+                class="text-luxury-tan group-hover:text-luxury-gold transition-colors"
+              ></iconify-icon>
+              <h3
+                class="font-serif text-2xl tracking-tight mt-8 mb-4 group-hover:text-white transition-colors"
+              >
+                Manajemen Konstruksi Proyek
+              </h3>
+              <p
+                class="text-sm font-light text-black/50 group-hover:text-white/60 transition-colors leading-relaxed"
+              >
+                Pengelolaan proyek menyeluruh dari perencanaan hingga serah
+                terima, memastikan tepat waktu dan sesuai anggaran.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Projects -->
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+        <div class="flex items-end justify-between mb-16">
+          <div>
+            <p
+              class="text-[10px] uppercase tracking-[0.3em] text-black/40 mb-4"
+            >
+              Proyek Unggulan
+            </p>
+            <h2 class="font-serif text-4xl md:text-5xl tracking-tight">
+              Karya Terbaik
+            </h2>
+          </div>
+          <a
+            href="#"
+            onclick="showPage('portfolio')"
+            class="hidden md:flex items-center gap-2 text-xs uppercase tracking-widest text-black/50 hover:text-black transition-colors"
+          >
+            Semua Proyek
+            <iconify-icon icon="mdi:arrow-right" width="16"></iconify-icon>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div
+            class="lg:col-span-8 group relative overflow-hidden h-[400px] lg:h-full"
+          >
+            <img
+              src="1.JPG"
+              alt="Project 1"
+              class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+            ></div>
+            <div class="absolute bottom-8 left-8">
+              <p
+                class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-2"
+              >
+                Konstruksi Pabrik Bentang 72m
+              </p>
+              <h3 class="font-serif text-3xl text-white tracking-tight">
+                Pabrik/Gudang
+              </h3>
+            </div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="group relative overflow-hidden h-[300px]">
+              <img
+                src="10.png"
+                alt="Project 2"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+              <div class="absolute bottom-6 left-6">
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Desain Kontur
+                </p>
+                <h3 class="font-serif text-2xl text-white tracking-tight">
+                  Topografi
+                </h3>
+              </div>
+            </div>
+            <div class="group relative overflow-hidden h-[300px]">
+              <img
+                src="13.png"
+                alt="Project 3"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
+              ></div>
+              <div class="absolute bottom-6 left-6">
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Eguipment Mechanical
+                </p>
+                <h3 class="font-serif text-2xl text-white tracking-tight">
+                  WWTP Pabrik Tektile
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial -->
+      <div class="bg-luxury-black text-white py-24 lg:py-32 px-6 lg:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+          <iconify-icon
+            icon="mdi:format-quote-open"
+            width="48"
+            class="text-luxury-gold/30"
+          ></iconify-icon>
+          <p
+            class="font-serif text-2xl md:text-4xl tracking-tight leading-snug mt-6 mb-8"
+          >
+            "K Tra Engineering mengubah impian kami menjadi kenyataan. Setiap
+            detail diperhatikan dengan sempurna, hasilnya melebihi ekspektasi
+            kami."
+          </p>
+          <p class="text-sm text-white/60">
+            — Ir. Dedi , Klien Modispark Malang
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div
+        class="relative h-[60vh] flex items-center justify-center overflow-hidden"
+      >
+        <img
+          src="https://picsum.photos/seed/archlux-cta/1920/800.jpg"
+          alt="CTA"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 text-center px-6">
+          <h2
+            class="font-serif text-4xl md:text-6xl tracking-tight text-white mb-4"
+          >
+            Siap Membangun?
+          </h2>
+          <p class="text-sm text-white/60 mb-8 max-w-md mx-auto">
+            Wujudkan visi arsitektur Anda bersama tim profesional kami
+          </p>
+          <a
+            href="#"
+            onclick="showPage('contact')"
+            class="inline-block text-xs uppercase tracking-widest bg-luxury-tan text-white px-10 py-4 hover:bg-luxury-gold transition-colors"
+            >Mulai Konsultasi</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 2: PORTFOLIO ========== -->
+    <section id="page-portfolio" class="page-section">
+      <div class="pt-20">
+        <!-- Portfolio Header -->
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24">
+          <p class="text-[10px] uppercase tracking-[0.3em] text-black/40 mb-4">
+            Portfolio
+          </p>
+          <h1 class="font-serif text-5xl md:text-7xl tracking-ultra-tight mb-6">
+            Karya Kami
+          </h1>
+          <p class="text-lg font-light text-black/50 max-w-2xl">
+            Koleksi proyek desain bangunan dan konstruksi mewah terbaik kami.
+            Klik tombol di bawah untuk mengunggah gambar dari komputer Anda.
+          </p>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 pb-12">
+          <div
+            class="upload-zone rounded-none p-8 md:p-12 text-center cursor-pointer relative"
+            id="uploadZone"
+            onclick="document.getElementById('fileInput').click()"
+          >
+            <input
+              type="file"
+              id="fileInput"
+              class="hidden"
+              accept="image/*"
+              multiple
+              onchange="handleFileUpload(event)"
+            />
+            <iconify-icon
+              icon="mdi:cloud-upload-outline"
+              width="48"
+              class="text-luxury-tan mb-4"
+            ></iconify-icon>
+            <p class="font-serif text-xl mb-2">Unggah Gambar Portfolio</p>
+            <p class="text-xs text-black/40 uppercase tracking-widest">
+              Klik atau seret file ke sini • JPG, PNG, WebP
+            </p>
+          </div>
+          <div class="flex items-center justify-between mt-6">
+            <p class="text-xs text-black/40" id="uploadCount">
+              0 / 12 gambar terunggah
+            </p>
+            <button
+              onclick="resetPortfolio()"
+              class="text-xs uppercase tracking-widest text-black/40 hover:text-red-500 transition-colors flex items-center gap-1"
+            >
+              <iconify-icon icon="mdi:refresh" width="14"></iconify-icon> Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Portfolio Grid - 12 Items -->
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 pb-24">
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            id="portfolioGrid"
+          >
+            <!-- Item 1 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="0"
+            >
+              <img
+                src="2.jpg"
+                alt="Portfolio 1"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Residensial
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Masjid Jabar
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(0)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 2 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="1"
+            >
+              <img
+                src="3.jpeg"
+                alt="Portfolio 2"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Residential
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Rumah Mewah
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(1)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 3 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="2"
+            >
+              <img
+                src="4.png"
+                alt="Portfolio 3"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Interior Mewah
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Interior Office
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(2)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 4 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="3"
+            >
+              <img
+                src="5.png"
+                alt="Portfolio 4"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Residential Luxury
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Residential Clasic home
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(3)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 5 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="4"
+            >
+              <img
+                src="6.jpg"
+                alt="Portfolio 5"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Interior Luxury
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Kitchen set clasic home
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(4)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 6 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="5"
+            >
+              <img
+                src="7.png"
+                alt="Portfolio 6"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Interior Luxury
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Ballroom hotel
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(5)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 7 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="6"
+            >
+              <img
+                src="8.png"
+                alt="Portfolio 7"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Baja konstruksi
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Pondasi Ahu dan Chiller
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(6)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 8 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="7"
+            >
+              <img
+                src="9.png"
+                alt="Portfolio 8"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Baja konstruksi Lift
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Rumah lift Modispark malang
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(7)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 9 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="8"
+            >
+              <img
+                src="12.png"
+                alt="Portfolio 9"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Gate Luxury
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Gate Factory
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(8)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 10 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="9"
+            >
+              <img
+                src="16.jpg"
+                alt="Portfolio 10"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Minimarket
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Shop Minimarket
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(9)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 11 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="10"
+            >
+              <img
+                src="15.png"
+                alt="Portfolio 11"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Residential
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Clasic home
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(10)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+            <!-- Item 12 -->
+            <div
+              class="group relative overflow-hidden aspect-[4/5] bg-stone-100 portfolio-item"
+              data-index="11"
+            >
+              <img
+                src="G4.png"
+                alt="Portfolio 12"
+                class="w-full h-full object-cover img-zoom grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+              ></div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500"
+              >
+                <p
+                  class="text-[10px] uppercase tracking-[0.2em] text-white/60 mb-1"
+                >
+                  Residential
+                </p>
+                <h3 class="font-serif text-xl text-white tracking-tight">
+                  Minimalist Home
+                </h3>
+              </div>
+              <div
+                class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              >
+                <button
+                  onclick="removePortfolioItem(11)"
+                  class="w-8 h-8 bg-black/50 hover:bg-red-500 text-white flex items-center justify-center transition-colors"
+                >
+                  <iconify-icon icon="mdi:close" width="16"></iconify-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 3: CONTACT ========== -->
+    <section id="page-contact" class="page-section">
+      <div class="pt-20">
+        <!-- Contact Header -->
+        <div
+          class="relative h-[50vh] flex items-center justify-center overflow-hidden"
+        >
+          <img
+            src="20.PNG"
+            alt="Contact"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-black/50"></div>
+          <div class="relative z-10 text-center px-6">
+            <p
+              class="text-[10px] uppercase tracking-[0.3em] text-white/60 mb-4"
+            >
+              Kontak
+            </p>
+            <h1
+              class="font-serif text-5xl md:text-7xl tracking-ultra-tight text-white"
+            >
+              Hubungi Kami
+            </h1>
+            <p class="mt-4 text-sm text-white/60 max-w-md mx-auto">
+              Mari wujudkan proyek impian Anda bersama tim arsitek dan
+              kontraktor berpengalaman kami
+            </p>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+            <!-- Contact Info -->
+            <div class="lg:col-span-4">
+              <p
+                class="text-[10px] uppercase tracking-[0.3em] text-black/40 mb-6"
+              >
+                Informasi
+              </p>
+              <h2 class="font-serif text-3xl tracking-tight mb-10">
+                Kantor Kami
+              </h2>
+
+              <div class="space-y-8">
+                <div class="flex gap-4">
+                  <iconify-icon
+                    icon="mdi:map-marker-outline"
+                    width="24"
+                    class="text-luxury-tan mt-1 flex-shrink-0"
+                  ></iconify-icon>
+                  <div>
+                    <p class="text-sm font-medium mb-1">Alamat</p>
+                    <p class="text-sm font-light text-black/50">
+                      Jl. Perumahan Graha Suryanata J4 N0.3, <br />Surabaya
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <iconify-icon
+                    icon="mdi:phone-outline"
+                    width="24"
+                    class="text-luxury-tan mt-1 flex-shrink-0"
+                  ></iconify-icon>
+                  <div>
+                    <p class="text-sm font-medium mb-1">Telepon</p>
+                    <p class="text-sm font-light text-black/50">
+                      +62 31<br />+62 821 4252 3200
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <iconify-icon
+                    icon="mdi:email-outline"
+                    width="24"
+                    class="text-luxury-tan mt-1 flex-shrink-0"
+                  ></iconify-icon>
+                  <div>
+                    <p class="text-sm font-medium mb-1">Email</p>
+                    <p class="text-sm font-light text-black/50">
+                      info@kukuh065@gmail.com.id<br />project@ktra
+                      engineering.id
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <iconify-icon
+                    icon="mdi:clock-outline"
+                    width="24"
+                    class="text-luxury-tan mt-1 flex-shrink-0"
+                  ></iconify-icon>
+                  <div>
+                    <p class="text-sm font-medium mb-1">Jam Operasional</p>
+                    <p class="text-sm font-light text-black/50">
+                      Senin - Jumat: 09:00 - 18:00<br />Sabtu: 09:00 - 14:00
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-12 flex gap-4">
+                <a
+                  href="#"
+                  class="w-10 h-10 border border-black/10 flex items-center justify-center hover:bg-luxury-black hover:text-white hover:border-luxury-black transition-colors"
+                >
+                  <iconify-icon icon="mdi:instagram" width="18"></iconify-icon>
+                </a>
+                <a
+                  href="#"
+                  class="w-10 h-10 border border-black/10 flex items-center justify-center hover:bg-luxury-black hover:text-white hover:border-luxury-black transition-colors"
+                >
+                  <iconify-icon icon="mdi:linkedin" width="18"></iconify-icon>
+                </a>
+                <a
+                  href="#"
+                  class="w-10 h-10 border border-black/10 flex items-center justify-center hover:bg-luxury-black hover:text-white hover:border-luxury-black transition-colors"
+                >
+                  <iconify-icon icon="mdi:whatsapp" width="18"></iconify-icon>
+                </a>
+                <a
+                  href="#"
+                  class="w-10 h-10 border border-black/10 flex items-center justify-center hover:bg-luxury-black hover:text-white hover:border-luxury-black transition-colors"
+                >
+                  <iconify-icon icon="mdi:youtube" width="18"></iconify-icon>
+                </a>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-8">
+              <p
+                class="text-[10px] uppercase tracking-[0.3em] text-black/40 mb-6"
+              >
+                Formulir
+              </p>
+              <h2 class="font-serif text-3xl tracking-tight mb-10">
+                Kirim Pesan
+              </h2>
+
+              <form
+                id="contactForm"
+                onsubmit="handleContactSubmit(event)"
+                class="space-y-6"
+              >
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      class="text-[10px] uppercase tracking-[0.2em] text-black/40 block mb-2"
+                      >Nama Lengkap *</label
+                    >
+                    <input
+                      type="text"
+                      required
+                      class="w-full border-b border-black/10 bg-transparent py-3 text-sm font-light focus:border-luxury-tan focus:outline-none transition-colors"
+                      placeholder="Masukkan nama Anda"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="text-[10px] uppercase tracking-[0.2em] text-black/40 block mb-2"
+                      >Email *</label
+                    >
+                    <input
+                      type="email"
+                      required
+                      class="w-full border-b border-black/10 bg-transparent py-3 text-sm font-light focus:border-luxury-tan focus:outline-none transition-colors"
+                      placeholder="email@contoh.com"
+                    />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      class="text-[10px] uppercase tracking-[0.2em] text-black/40 block mb-2"
+                      >Nomor Telepon</label
+                    >
+                    <input
+                      type="tel"
+                      class="w-full border-b border-black/10 bg-transparent py-3 text-sm font-light focus:border-luxury-tan focus:outline-none transition-colors"
+                      placeholder="+62 xxx xxxx xxxx"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="text-[10px] uppercase tracking-[0.2em] text-black/40 block mb-2"
+                      >Jenis Proyek</label
+                    >
+                    <select
+                      class="w-full border-b border-black/10 bg-transparent py-3 text-sm font-light focus:border-luxury-tan focus:outline-none transition-colors text-black/50"
+                    >
+                      <option value="">Pilih jenis proyek</option>
+                      <option>Residensial Mewah</option>
+                      <option>Komersial</option>
+                      <option>Interior Design</option>
+                      <option>Renovasi</option>
+                      <option>Landscape</option>
+                      <option>Lainnya</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label
+                    class="text-[10px] uppercase tracking-[0.2em] text-black/40 block mb-2"
+                    >Estimasi Anggaran</label
+                  >
+                  <select
+                    class="w-full border-b border-black/10 bg-transparent py-3 text-sm font-light focus:border-luxury-tan focus:outline-none transition-colors text-black/50"
+                  >
+                    <option value="">Pilih range anggaran</option>
+                    <option>< Rp 1 Miliar</option>
+                    <option>Rp 1 - 5 Miliar</option>
+                    <option>Rp 5 - 15 Miliar</option>
+                    <option>Rp 15 - 50 Miliar</option>
+                    <option>> Rp 50 Miliar</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    class="text-[10px] uppercase tracking-[0.2em] text-black/40 block mb-2"
+                    >Pesan *</label
+                  >
+                  <textarea
+                    required
+                    rows="5"
+                    class="w-full border-b border-black/10 bg-transparent py-3 text-sm font-light focus:border-luxury-tan focus:outline-none transition-colors resize-none"
+                    placeholder="Ceritakan proyek impian Anda..."
+                  ></textarea>
+                </div>
+                <div>
+                  <label
+                    class="text-[10px] uppercase tracking-[0.2em] text-black/40 block mb-3"
+                    >Unggah Referensi Gambar</label
+                  >
+                  <div
+                    class="upload-zone p-6 text-center cursor-pointer"
+                    onclick="
+                      document.getElementById('contactFileInput').click()
+                    "
+                  >
+                    <input
+                      type="file"
+                      id="contactFileInput"
+                      class="hidden"
+                      accept="image/*"
+                      multiple
+                      onchange="handleContactFileUpload(event)"
+                    />
+                    <iconify-icon
+                      icon="mdi:image-plus-outline"
+                      width="32"
+                      class="text-luxury-tan mb-2"
+                    ></iconify-icon>
+                    <p class="text-xs text-black/40">
+                      Klik untuk unggah gambar referensi dari komputer
+                    </p>
+                    <div
+                      id="contactFilePreview"
+                      class="flex flex-wrap gap-2 mt-3 justify-center"
+                    ></div>
+                  </div>
+                </div>
+                <div class="pt-4">
+                  <button
+                    type="submit"
+                    class="w-full md:w-auto text-xs uppercase tracking-widest bg-luxury-black text-white px-16 py-4 hover:bg-luxury-tan transition-colors"
+                  >
+                    Kirim Pesan
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="h-[400px] bg-stone-100 relative overflow-hidden">
+          <img
+            src="https://picsum.photos/seed/archlux-map/1920/400.jpg"
+            alt="Map"
+            class="w-full h-full object-cover grayscale opacity-50"
+          />
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="bg-white p-8 text-center shadow-2xl max-w-sm">
+              <iconify-icon
+                icon="mdi:map-marker"
+                width="32"
+                class="text-luxury-tan mb-3"
+              ></iconify-icon>
+              <p class="font-serif text-lg tracking-tight mb-1">
+                K Tra Engineering HQ
+              </p>
+              <p class="text-xs text-black/50">
+                Jl. Perumahan Graha Suryanata J4 no.3, Surabaya
+              </p>
+              <a
+                href="#"
+                class="inline-block mt-4 text-xs uppercase tracking-widest border border-black/20 px-6 py-2 hover:bg-luxury-black hover:text-white hover:border-luxury-black transition-colors"
+                >Buka Maps</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-neutral-900 text-white py-16 px-6 lg:px-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <iconify-icon
+                icon="mdi:office-building-cog"
+                width="24"
+                class="text-luxury-gold"
+              ></iconify-icon>
+              <span class="font-serif text-xl tracking-ultra-tight uppercase"
+                >K Tra Engineering</span
+              >
+            </div>
+            <p class="text-sm font-light text-white/40 leading-relaxed">
+              Premium architecture & construction company yang menghadirkan
+              keindahan dan kekokohan dalam setiap proyek.
+            </p>
+          </div>
+          <div>
+            <p
+              class="text-[10px] uppercase tracking-[0.2em] text-white/30 mb-4"
+            >
+              Layanan
+            </p>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-sm font-light text-white/50 hover:text-white transition-colors"
+                  >Desain Arsitektur</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm font-light text-white/50 hover:text-white transition-colors"
+                  >Konstruksi Premium</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm font-light text-white/50 hover:text-white transition-colors"
+                  >Interior Design</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm font-light text-white/50 hover:text-white transition-colors"
+                  >Renovasi Mewah</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p
+              class="text-[10px] uppercase tracking-[0.2em] text-white/30 mb-4"
+            >
+              Perusahaan
+            </p>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  onclick="showPage('home')"
+                  class="text-sm font-light text-white/50 hover:text-white transition-colors"
+                  >Beranda</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="showPage('portfolio')"
+                  class="text-sm font-light text-white/50 hover:text-white transition-colors"
+                  >Portfolio</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="showPage('contact')"
+                  class="text-sm font-light text-white/50 hover:text-white transition-colors"
+                  >Kontak</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm font-light text-white/50 hover:text-white transition-colors"
+                  >Karir</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p
+              class="text-[10px] uppercase tracking-[0.2em] text-white/30 mb-4"
+            >
+              Newsletter
+            </p>
+            <p class="text-sm font-light text-white/40 mb-4">
+              Dapatkan update proyek terbaru kami
+            </p>
+            <form
+              onsubmit="
+                event.preventDefault();
+                showToast('Terima kasih telah berlangganan!');
+              "
+              class="flex"
+            >
+              <input
+                type="email"
+                placeholder="Email Anda"
+                class="flex-1 bg-white/5 border border-white/10 px-4 py-2 text-sm font-light focus:border-luxury-tan focus:outline-none transition-colors text-white placeholder-white/30"
+              />
+              <button
+                class="bg-luxury-tan hover:bg-luxury-gold transition-colors px-4 py-2"
+              >
+                <iconify-icon icon="mdi:send" width="16"></iconify-icon>
+              </button>
+            </form>
+          </div>
+        </div>
+        <div
+          class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <p class="text-xs text-white/30">
+            © 2025 K TRA ENGINEERING. All rights reserved.
+          </p>
+          <div class="flex gap-6">
+            <a
+              href="#"
+              class="text-xs text-white/30 hover:text-white/60 transition-colors"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-xs text-white/30 hover:text-white/60 transition-colors"
+              >Terms of Service</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========== LIGHTBOX MODAL ========== -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-[70] bg-black/95 hidden items-center justify-center"
+      onclick="closeLightbox(event)"
+    >
+      <button
+        class="absolute top-6 right-6 text-white/60 hover:text-white transition-colors"
+        onclick="closeLightbox()"
+      >
+        <iconify-icon icon="mdi:close" width="32"></iconify-icon>
+      </button>
+      <button
+        id="lightboxPrev"
+        class="absolute left-4 md:left-8 text-white/40 hover:text-white transition-colors"
+        onclick="lightboxNav(-1)"
+      >
+        <iconify-icon icon="mdi:chevron-left" width="48"></iconify-icon>
+      </button>
+      <button
+        id="lightboxNext"
+        class="absolute right-4 md:right-8 text-white/40 hover:text-white transition-colors"
+        onclick="lightboxNav(1)"
+      >
+        <iconify-icon icon="mdi:chevron-right" width="48"></iconify-icon>
+      </button>
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Lightbox"
+        class="max-h-[85vh] max-w-[90vw] object-contain"
+      />
+    </div>
+
+    <script>
+      // ===== PAGE NAVIGATION =====
+      function showPage(page) {
+        document
+          .querySelectorAll(".page-section")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("page-" + page).classList.add("active");
+        document.querySelectorAll(".nav-link").forEach((l) => {
+          l.classList.toggle("text-black", l.dataset.page === page);
+          l.classList.toggle("text-black/50", l.dataset.page !== page);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ===== MOBILE MENU =====
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        menu.classList.toggle("hidden");
+        menu.classList.toggle("flex");
+      }
+
+      // ===== TOAST NOTIFICATION =====
+      function showToast(message, type = "success") {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        const bgColor =
+          type === "success"
+            ? "bg-luxury-black"
+            : type === "error"
+              ? "bg-red-600"
+              : "bg-luxury-tan";
+        toast.className = `toast ${bgColor} text-white px-6 py-3 text-sm font-light shadow-2xl flex items-center gap-2`;
+        const icon =
+          type === "success"
+            ? "mdi:check-circle"
+            : type === "error"
+              ? "mdi:alert-circle"
+              : "mdi:information";
+        toast.innerHTML = `<iconify-icon icon="${icon}" width="18"></iconify-icon> ${message}`;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+
+      // ===== PORTFOLIO UPLOAD =====
+      let uploadedCount = 0;
+
+      function handleFileUpload(event) {
+        const files = event.target.files;
+        if (!files.length) return;
+
+        const items = document.querySelectorAll(".portfolio-item");
+        let startIdx = 0;
+
+        // Find first empty slot or start from beginning
+        for (let i = 0; i < items.length; i++) {
+          const img = items[i].querySelector("img");
+          if (img.dataset.uploaded === "true") startIdx = i + 1;
+          else break;
+        }
+
+        Array.from(files).forEach((file, i) => {
+          const idx = startIdx + i;
+          if (idx >= 12) return;
+          const item = items[idx];
+          const img = item.querySelector("img");
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            img.src = e.target.result;
+            img.dataset.uploaded = "true";
+            img.classList.remove("grayscale-[20%]");
+            item.classList.add("ring-2", "ring-luxury-tan/30");
+            uploadedCount++;
+            updateUploadCount();
+          };
+          reader.readAsDataURL(file);
+        });
+
+        showToast(
+          `${Math.min(files.length, 12 - startIdx)} gambar berhasil diunggah!`,
+        );
+        event.target.value = "";
+      }
+
+      function updateUploadCount() {
+        const items = document.querySelectorAll(".portfolio-item");
+        let count = 0;
+        items.forEach((item) => {
+          if (item.querySelector("img")?.dataset.uploaded === "true") count++;
+        });
+        document.getElementById("uploadCount").textContent =
+          `${count} / 12 gambar terunggah`;
+      }
+
+      function removePortfolioItem(index) {
+        const items = document.querySelectorAll(".portfolio-item");
+        const item = items[index];
+        const img = item.querySelector("img");
+        const seeds = [
+          "archport-1",
+          "archport-2",
+          "archport-3",
+          "archport-4",
+          "archport-5",
+          "archport-6",
+          "archport-7",
+          "archport-8",
+          "archport-9",
+          "archport-10",
+          "archport-11",
+          "archport-12",
+        ];
+        img.src = `https://picsum.photos/seed/${seeds[index]}/600/750.jpg`;
+        img.dataset.uploaded = "false";
+        img.classList.add("grayscale-[20%]");
+        item.classList.remove("ring-2", "ring-luxury-tan/30");
+        updateUploadCount();
+        showToast("Gambar dihapus", "info");
+      }
+
+      function resetPortfolio() {
+        const items = document.querySelectorAll(".portfolio-item");
+        const seeds = [
+          "archport-1",
+          "archport-2",
+          "archport-3",
+          "archport-4",
+          "archport-5",
+          "archport-6",
+          "archport-7",
+          "archport-8",
+          "archport-9",
+          "archport-10",
+          "archport-11",
+          "archport-12",
+        ];
+        items.forEach((item, i) => {
+          const img = item.querySelector("img");
+          img.src = `https://picsum.photos/seed/${seeds[i]}/600/750.jpg`;
+          img.dataset.uploaded = "false";
+          img.classList.add("grayscale-[20%]");
+          item.classList.remove("ring-2", "ring-luxury-tan/30");
+        });
+        updateUploadCount();
+        showToast("Portfolio direset", "info");
+      }
+
+      // Drag and Drop
+      const uploadZone = document.getElementById("uploadZone");
+      uploadZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        uploadZone.classList.add("dragover");
+      });
+      uploadZone.addEventListener("dragleave", () => {
+        uploadZone.classList.remove("dragover");
+      });
+      uploadZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uploadZone.classList.remove("dragover");
+        const files = e.dataTransfer.files;
+        document.getElementById("fileInput").files = files;
+        handleFileUpload({ target: { files } });
+      });
+
+      // ===== CONTACT FILE UPLOAD =====
+      function handleContactFileUpload(event) {
+        const files = event.target.files;
+        const preview = document.getElementById("contactFilePreview");
+        preview.innerHTML = "";
+        Array.from(files).forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const div = document.createElement("div");
+            div.className = "relative";
+            div.innerHTML = `
+            <img src="${e.target.result}" class="w-16 h-16 object-cover border border-black/10">
+            <button onclick="this.parentElement.remove()" class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white flex items-center justify-center text-[8px]">×</button>
+          `;
+            preview.appendChild(div);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // ===== CONTACT FORM =====
+      function handleContactSubmit(event) {
+        event.preventDefault();
+        showToast(
+          "Pesan Anda berhasil terkirim! Tim kami akan menghubungi Anda segera.",
+        );
+        event.target.reset();
+        document.getElementById("contactFilePreview").innerHTML = "";
+      }
+
+      // ===== LIGHTBOX =====
+      let currentLightboxIndex = 0;
+      const portfolioImages = document.querySelectorAll(".portfolio-item img");
+
+      portfolioImages.forEach((img, i) => {
+        img.style.cursor = "pointer";
+        img.addEventListener("click", () => openLightbox(i));
+      });
+
+      function openLightbox(index) {
+        currentLightboxIndex = index;
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        lightboxImg.src = portfolioImages[index].src;
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox(event) {
+        if (
+          event &&
+          event.target !== event.currentTarget &&
+          !event.target.closest("button")
+        )
+          return;
+        const lightbox = document.getElementById("lightbox");
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      function lightboxNav(direction) {
+        event.stopPropagation();
+        currentLightboxIndex =
+          (currentLightboxIndex + direction + portfolioImages.length) %
+          portfolioImages.length;
+        document.getElementById("lightboxImg").src =
+          portfolioImages[currentLightboxIndex].src;
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        const lightbox = document.getElementById("lightbox");
+        if (lightbox.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") lightboxNav(-1);
+        if (e.key === "ArrowRight") lightboxNav(1);
+      });
+
+      // ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".portfolio-item").forEach((item, i) => {
+        item.style.opacity = "0";
+        item.style.transform = "translateY(20px)";
+        item.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
+        observer.observe(item);
+      });
+    </script>
+  </body>
+</html>
